@@ -1,5 +1,5 @@
 import time
-import random
+
 import requests
 from bs4 import BeautifulSoup
 
@@ -18,7 +18,7 @@ def _get(url, retries=3):
             resp = requests.get(url, headers=HEADERS, timeout=10)
             resp.raise_for_status()
             return resp
-        except requests.RequestException as e:
+        except requests.RequestException:
             if attempt == retries - 1:
                 raise
             time.sleep(2 ** attempt)

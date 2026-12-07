@@ -1,10 +1,11 @@
 import argparse
 import csv
-import time
 import random
-from .fetcher import fetch_bol_price, fetch_amazon_de_price
-from .storage import init_db, save_price
+import time
+
 from .alerts import check_threshold
+from .fetcher import fetch_amazon_de_price, fetch_bol_price
+from .storage import init_db, save_price
 
 
 def load_watchlist(path: str) -> list[dict]:

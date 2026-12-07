@@ -7,9 +7,10 @@ from pathlib import Path
 from unittest.mock import patch
 
 import requests
-from margin.calculate import calculate_margin
-from gap_finder.scan import run
+
 from gap_finder.amazon_scraper import search_amazon_de
+from gap_finder.scan import run
+from margin.calculate import calculate_margin
 
 
 class ToolTests(unittest.TestCase):
@@ -39,7 +40,11 @@ class ToolTests(unittest.TestCase):
 
     def test_failed_lookup_is_not_ranked(self):
         products = [{"title": "Example", "bol_reviews": 200, "bol_price": 25, "bol_url": "example"}]
-        with tempfile.TemporaryDirectory() as d, patch("gap_finder.scan.scrape_bol_category", return_value=products), patch("gap_finder.scan.search_amazon_de", return_value={"found": None}):
+        with (
+            tempfile.TemporaryDirectory() as d,
+            patch("gap_finder.scan.scrape_bol_category", return_value=products),
+            patch("gap_finder.scan.search_amazon_de", return_value={"found": None}),
+        ):
             out = Path(d) / "results.csv"
             run("kitchen", 50, 10, str(out))
             with out.open() as f:

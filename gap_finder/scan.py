@@ -1,7 +1,8 @@
 import argparse
 import csv
-from .bol_scraper import scrape_bol_category
+
 from .amazon_scraper import search_amazon_de
+from .bol_scraper import scrape_bol_category
 from .scorer import score_gap
 
 # Known bol.com category URLs

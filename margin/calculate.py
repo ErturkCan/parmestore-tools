@@ -1,5 +1,6 @@
 import argparse
-from .fee_tables import BOL_FEES, AMAZON_DE_FEES, FULFILLMENT_COST
+
+from .fee_tables import AMAZON_DE_FEES, BOL_FEES, FULFILLMENT_COST
 from .vat import calculate_vat, price_excl_vat
 
 

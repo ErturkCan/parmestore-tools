@@ -35,7 +35,7 @@ class ToolTests(unittest.TestCase):
                 self.assertEqual(list(reader), [])
 
     def test_http_failure_is_unknown_not_missing_listing(self):
-        with patch("gap_finder.amazon_scraper.requests.get", side_effect=requests.Timeout):
+        with patch("gap_finder.amazon_scraper.polite_get", side_effect=requests.Timeout):
             self.assertIsNone(search_amazon_de("example")["found"])
 
     def test_failed_lookup_is_not_ranked(self):

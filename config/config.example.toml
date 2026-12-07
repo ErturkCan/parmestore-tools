@@ -6,5 +6,8 @@ watchlist = "data/watchlist.csv"
 enabled = true
 
 [scraper]
-request_delay_min = 1.5
-request_delay_max = 4.0
+# Defaults used by common/http_client.py
+min_interval_seconds = 5.0
+jitter_seconds = 2.0
+timeout_seconds = [5, 20]
+retries = 3

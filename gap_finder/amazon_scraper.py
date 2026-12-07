@@ -1,23 +1,14 @@
-import time
-
 import requests
 from bs4 import BeautifulSoup
 
-HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/120.0.0.0 Safari/537.36"
-    )
-}
+from common.http_client import polite_get
 
 
 def search_amazon_de(query: str) -> dict:
     search_url = f"https://www.amazon.de/s?k={requests.utils.quote(query)}"
     try:
-        resp = requests.get(search_url, headers=HEADERS, timeout=10)
-        resp.raise_for_status()
-    except requests.RequestException as exc:
+        resp = polite_get(search_url)
+    except requests.RequestException as exc:  # includes robots.txt refusals
         return {"found": None, "price": None, "asin": None, "error": str(exc)}
 
     soup = BeautifulSoup(resp.text, "html.parser")
@@ -41,5 +32,4 @@ def search_amazon_de(query: str) -> dict:
         except ValueError:
             pass
 
-    time.sleep(2)
     return {"found": True, "price": price, "asin": asin}

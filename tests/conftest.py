@@ -1,6 +1,20 @@
+import socket
+
 import pytest
 
 from pipeline.run import run
+
+
+@pytest.fixture(autouse=True)
+def no_network(monkeypatch):
+    """Tests never touch the network: live requests stay disabled and sockets cannot connect."""
+    monkeypatch.delenv("PARMESTORE_ALLOW_NETWORK", raising=False)
+
+    def blocked(*args, **kwargs):
+        raise RuntimeError("network access is blocked in tests")
+
+    monkeypatch.setattr(socket.socket, "connect", blocked)
+    monkeypatch.setattr(socket, "create_connection", blocked)
 
 
 @pytest.fixture(scope="session")

@@ -1,7 +1,8 @@
 import argparse
 import csv
-import random
 import time
+
+from common.http_client import confirm_live
 
 from .alerts import check_threshold
 from .fetcher import fetch_amazon_de_price, fetch_bol_price
@@ -47,9 +48,6 @@ def run(watchlist_path: str, interval_seconds: int):
             except Exception as e:
                 print(f"Error fetching {url}: {e}")
 
-            # Random delay between requests to avoid rate limiting
-            time.sleep(random.uniform(2, 5))
-
         print(f"\nCycle done. Sleeping {interval_seconds}s...\n")
         time.sleep(interval_seconds)
 
@@ -58,5 +56,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--products", default="data/watchlist.csv")
     parser.add_argument("--interval", type=int, default=3600, help="Seconds between full cycles")
+    parser.add_argument("--live", action="store_true", help="Confirm that live requests may be sent")
     args = parser.parse_args()
+    refusal = confirm_live(args.live)
+    if refusal:
+        parser.exit(2, refusal + "\n")
     run(args.products, args.interval)

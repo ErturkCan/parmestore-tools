@@ -1,6 +1,8 @@
 import argparse
 import csv
 
+from common.http_client import confirm_live
+
 from .amazon_scraper import search_amazon_de
 from .bol_scraper import scrape_bol_category
 from .scorer import score_gap
@@ -75,6 +77,10 @@ if __name__ == "__main__":
     parser.add_argument("--min-reviews", type=int, default=50)
     parser.add_argument("--max-results", type=int, default=100)
     parser.add_argument("--output",      default="gap_results.csv")
+    parser.add_argument("--live", action="store_true", help="Confirm that live requests may be sent")
     args = parser.parse_args()
+    refusal = confirm_live(args.live)
+    if refusal:
+        parser.exit(2, refusal + "\n")
 
     run(args.category, args.min_reviews, args.max_results, args.output)

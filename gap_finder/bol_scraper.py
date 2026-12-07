@@ -1,16 +1,7 @@
-import random
-import time
-
 import requests
 from bs4 import BeautifulSoup
 
-HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/120.0.0.0 Safari/537.36"
-    )
-}
+from common.http_client import polite_get
 
 
 def scrape_bol_category(category_url: str, max_pages: int = 3) -> list[dict]:
@@ -19,9 +10,8 @@ def scrape_bol_category(category_url: str, max_pages: int = 3) -> list[dict]:
     for page in range(1, max_pages + 1):
         url = f"{category_url}?page={page}"
         try:
-            resp = requests.get(url, headers=HEADERS, timeout=10)
-            resp.raise_for_status()
-        except requests.RequestException as e:
+            resp = polite_get(url)
+        except requests.RequestException as e:  # includes robots.txt refusals
             print(f"Error on page {page}: {e}")
             break
 
@@ -63,7 +53,5 @@ def scrape_bol_category(category_url: str, max_pages: int = 3) -> list[dict]:
                     "bol_reviews": reviews,
                     "bol_url": link,
                 })
-
-        time.sleep(random.uniform(1.5, 3.0))
 
     return products

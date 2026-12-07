@@ -1,6 +1,6 @@
-# Parmestore tools
+# ParmeStore tools
 
-Small Python tools for questions I dealt with through Parmestore: what is left after costs, how prices move, and which listings are worth looking into. Parmestore closed in November 2025; this repository is a collection of tools and experiments around that work.
+Small Python tools for questions I dealt with through ParmeStore: what is left after costs, how prices move, and which listings are worth looking into. I ran ParmeStore from March 2022 until I sold it in November 2025; this repository collects tools and experiments from that work.
 
 ## Start with the margin calculator
 

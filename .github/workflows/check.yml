@@ -5,10 +5,29 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.11', '3.12']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-      - run: python -m pip install requests beautifulsoup4
-      - run: python -m unittest discover -s tests -v
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Lint
+        run: make lint PYTHON=python
+      - name: Tests
+        run: make test PYTHON=python
+      - name: Pipeline on synthetic data, quality checks and report
+        run: make pipeline quality dashboard PYTHON=python
+      - uses: actions/upload-artifact@v4
+        if: matrix.python-version == '3.12'
+        with:
+          name: sample-data-report
+          path: |
+            out/report.html
+            out/quality.json
+            out/run_summary.json
